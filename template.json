@@ -1,0 +1,17 @@
+{
+  "id": "loveletter",
+  "name": "React + Vite Frontend",
+  "description": "Static frontend application built with React and Vite",
+  "capabilities": [
+    "frontend",
+    "static"
+  ],
+  "files": [
+    "package.json",
+    "vite.config.ts",
+    "tsconfig.json",
+    "client/index.html",
+    "client/src/App.tsx",
+    "client/src/pages/Home.tsx"
+  ]
+}
