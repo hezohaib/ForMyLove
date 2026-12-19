@@ -2,6 +2,7 @@
   "include": ["client/src/**/*"],
   "exclude": ["node_modules", "build", "dist"],
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "target": "ES2022",
     "incremental": true,
     "tsBuildInfoFile": "./node_modules/typescript/tsbuildinfo",
@@ -10,11 +11,9 @@
     "strict": true,
     "lib": ["esnext", "dom", "dom.iterable"],
     "jsx": "preserve",
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "moduleResolution": "bundler",
-    "baseUrl": ".",
     "types": ["vite/client"],
     "paths": {
       "@/*": ["./client/src/*"]

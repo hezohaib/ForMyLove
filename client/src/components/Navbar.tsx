@@ -18,6 +18,7 @@ export default function Navbar({ home = false }: NavbarProps) {
           ? <a key={s.hash} href={s.hash}>{s.label}</a>
           : <a key={s.hash} href={`/${s.hash}`}>{s.label}</a>)}
         <Link href="/feelings">feelings</Link>
+        <Link href="/moments">moments</Link>
       </div>
       <a className="nav-note" href={home ? "#surprise" : "/#surprise"}>20.12 <span>/</span> made with love</a>
     </nav>
