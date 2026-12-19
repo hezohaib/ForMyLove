@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/Navbar";
 
 const moments = [
@@ -25,6 +27,34 @@ export default function Moments() {
   const [lightbox, setLightbox] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.from(".moments-hero .eyebrow, .moments-hero h1, .moments-hero > p:last-child", {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: { trigger: ".moments-hero", start: "top 82%", once: true },
+      });
+      gsap.set(".moment-frame", { transition: "none" });
+      gsap.from(".moment-frame", {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform,opacity,transition",
+        scrollTrigger: { trigger: ".film-band", start: "top 82%", once: true },
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -60,7 +90,7 @@ export default function Moments() {
   const progress = moments.length > 1 ? (activeIndex / (moments.length - 1)) * 100 : 100;
 
   return (
-    <main className="site-shell">
+    <main ref={rootRef} className="site-shell">
       <Navbar />
 
       <section className="moments-hero">

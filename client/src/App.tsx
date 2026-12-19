@@ -1,13 +1,15 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Feelings from "./pages/Feelings";
 import Moments from "./pages/Moments";
 import MusicPlayer from "./components/MusicPlayer";
+import BirthdayPreloader from "./components/BirthdayPreloader";
 
 // NOTE: About pages
 // - When the app has many pages, lazy-load them instead of importing each one above:
@@ -15,17 +17,29 @@ import MusicPlayer from "./components/MusicPlayer";
 // - A page imported above is fetched on every load, and Preview requests each source file
 //   separately, so the number of requests grows with the number of pages
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [location]);
+  return null;
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/feelings"} component={Feelings} />
       <Route path={"/moments"} component={Moments} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </>
   );
 }
 
@@ -45,6 +59,7 @@ function App() {
           <Toaster />
           <Router />
           <MusicPlayer />
+          <BirthdayPreloader />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
